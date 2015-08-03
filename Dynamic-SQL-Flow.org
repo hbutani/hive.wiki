@@ -1,0 +1,31 @@
+
+*The Dynamic SQL Flow:*
+1. A client request comes to the /CLIService/ inside
+   HiveServer2(HS2). The request contains the /SessionHandle/ of the
+   Session that the client is in.
+2. CLIService routes the request to the *HiveSession* object that
+   represents this Session. HIveSession provides the HS2 thrift
+   interface, except that it is tied to a particular session.
+3. HiveSession creates a *SQLOperation* object; initializes it with
+   the Session and Statement information, then calls /run/ on it.
+   - As part of HiveSession executeStatement, we now associate the
+     HiveSession with the running Thread; this is used by
+     DynamicSQLUDF to retrieve the HiveSession and issue
+     executeStatements against it.
+4. SQLOperation performs Statement compiling and parsing in the same
+   thread as its invoker. As part of Statement initialization, a UDF
+   initialize method is called. *DynamicSQL UDF* initialize call is
+   where the sqls associated with its *DynamicSQLProvider* are
+   executed.
+  a. DynamicSQL UDF setups up the DynamicSQLProvider specified in the
+   invocation.
+  b. It then loops over the SQL provided by the Provider; executing
+   them in the HiveSession associated with the current Thread.
+  c. If the Statement requests results; the queries Result rows are
+   fetched and handed over to the DynamicProvider.
+5. The actual execution of the original SQL happens in a *Background
+   Thread*; before performing the tasks for the statement, the Thread
+   is initialized with the Session context. In the case of /Dynamic
+   SQL/ statement, this is a query that returns a constant String value.
+
+
