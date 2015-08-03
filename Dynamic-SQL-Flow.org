@@ -19,12 +19,9 @@
    initialize method is called. *DynamicSQL UDF* initialize call is
    where the sqls associated with its *DynamicSQLProvider* are
    executed.
-  a. DynamicSQL UDF setups up the DynamicSQLProvider specified in the
-   invocation.
-  b. It then loops over the SQL provided by the Provider; executing
-   them in the HiveSession associated with the current Thread.
-  c. If the Statement requests results; the queries Result rows are
-   fetched and handed over to the DynamicProvider.
+    - DynamicSQL UDF setups up the DynamicSQLProvider specified in the invocation.
+    - It then loops over the SQL provided by the Provider; executing them in the HiveSession associated with the current Thread.
+    - If the Statement requests results; the queries Result rows are fetched and handed over to the DynamicProvider.
 5. The actual execution of the original SQL happens in a *Background
    Thread*; before performing the tasks for the statement, the Thread
    is initialized with the Session context. In the case of /Dynamic
