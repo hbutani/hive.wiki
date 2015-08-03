@@ -1,5 +1,7 @@
-
 *The Dynamic SQL Flow:*
+
+[[https://github.com/hbutani/hive/blob/dynamicsql/notes/dynSQL.png][Dynamic SQL Flow]]
+
 1. A client request comes to the /CLIService/ inside
    HiveServer2(HS2). The request contains the /SessionHandle/ of the
    Session that the client is in.
@@ -27,5 +29,4 @@
    Thread*; before performing the tasks for the statement, the Thread
    is initialized with the Session context. In the case of /Dynamic
    SQL/ statement, this is a query that returns a constant String value.
-
 
