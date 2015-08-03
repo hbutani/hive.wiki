@@ -1,6 +1,6 @@
 *The Dynamic SQL Flow:*
 
-[[https://github.com/hbutani/hive/blob/dynamicsql/notes/dynSQL.png][Dynamic SQL Flow]]
+[[https://github.com/hbutani/hive/blob/dynamicsql/notes/dynSQL.png]]
 
 1. A client request comes to the /CLIService/ inside
    HiveServer2(HS2). The request contains the /SessionHandle/ of the
