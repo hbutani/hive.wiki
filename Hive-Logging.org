@@ -1,0 +1,31 @@
+- Several logs
+  - Hive CLI/HS2 log
+  - Execution task logs
+
+*** Driver log
+- Configured by $HIVE_HOME/conf/hive-log4j.properties
+- default log location: ${java.io.tmpdir}/${user.name}
+- default logging level:  INFO
+
+**** Configure log log level and logfile location via hiveconf
+--hiveconf hive.root.logger=INFO,console
+--hiveconf hive.log.dir /tmp
+
+*** Task logs
+- Controlled by Hadoop configuration
+- One file per task: Map/Reduce/Tez vertex
+**** Controlling task log level
+- mapred.map.child.log.level=DEBUG
+- mapred.reduce.child.log.level=DEBUG
+
+**** Local mode
+- task logs controlled by hive-exec-log4j.properties
+
+*** HiveServer2 Logs
+- hive.server2.logging.operation.enabled :: HS2 will save operation
+     logs and clients can request them. Separate thrift ifc call for
+     them.
+- hive.server2.logging.operation.log.location :: by default
+     ${java.io.tmpdir}/${user.name}/operation_logs
+
+- hive.server2.logging.operation.level :: NONE|EXECUTION|PERF|VERBOSE
