@@ -7,7 +7,7 @@
 - default log location: ${java.io.tmpdir}/${user.name}
 - default logging level:  INFO
 
-**** Configure log log level and logfile location via hiveconf
+**** Configure log level and logfile location via hiveconf
 --hiveconf hive.root.logger=INFO,console
 --hiveconf hive.log.dir /tmp
 
