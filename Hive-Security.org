@@ -1,33 +1,18 @@
-** HS2 settings
+[[https://github.com/hbutani/hive/blob/dynamicsql/notes/hiveSecuirty.png]]
 
+*** HS2 settings
 - hive.users.in.admin.role 
   to the list of comma-separated users who need to be added to admin role.
-
 - hive.server2.authentication = NONE, NOSASL, KERBEROS, LDAP,
   PAM and CUSTOM.
-
 - hive.security.authorization.manager
   org.apache.hadoop.hive.ql.security.authorization.plugin.sqlstd.SQLStdConfOnlyAuthorizerFactory
+- hive.server2.enable.doAs = true/false. By default HiveServer2 performs the query processing as the user who
+submitted the query. But if the following parameter is set to false, the query will run as the user that the hiveserver2 process runs as. *For SQLStandard based authorization set to false*
+- hive.security.metastore.authorization.manager org.apache.hadoop.hive.ql.security.authorization.MetaStoreAuthzAPIAuthorizerEmbedOnly, org.apache.hadoop.hive.ql.security.authorization.StorageBasedAuthorizationProvider
 
-- hive.server2.enable.doAs = true/false
+*** Metastore Server settings
+- hive.metastore.pre.event.listeners=hadoop.hive.ql.security.authorization.AuthorizationPreEventListener. This turns on metastore-side security.
+- hive.security.metastore.authorization.manager org.apache.hadoop.hive.ql.security.authorization.StorageBasedAuthorizationProvider
 
-By default HiveServer2 performs the query processing as the user who
-submitted the query. But if the following parameter is set to false,
-the query will run as the user that the hiveserver2 process runs as.
-
-For SQLStandard based authorization set to false
-
-- hive.security.metastore.authorization.manager
-  org.apache.hadoop.hive.ql.security.authorization.MetaStoreAuthzAPIAuthorizerEmbedOnly,
-   org.apache.hadoop.hive.ql.security.authorization.StorageBasedAuthorizationProvider
-
-** Metastore Server settings
--
-  hive.metastore.pre.event.listeners=hadoop.hive.ql.security.authorization.AuthorizationPreEventListener
-This turns on metastore-side security.
-
-- hive.security.metastore.authorization.manager
- org.apache.hadoop.hive.ql.security.authorization.StorageBasedAuthorizationProvider
-
-- hive.security.metastore.authenticator.manager
-org.apache.hadoop.hive.ql.security.HadoopDefaultMetastoreAuthenticator
+- hive.security.metastore.authenticator.manager org.apache.hadoop.hive.ql.security.HadoopDefaultMetastoreAuthenticator
