@@ -55,7 +55,7 @@ SKEWED BY (key) ON (1,5,6) [STORED AS DIRECTORIES];
 - Form a HashTable for Skew values.
 - Perform Map-Join for Skew values, Common Join  for other values.
 
-* List Bucketing*
+*List Bucketing*
 SKEWED BY (key) ON (1,5,6) STORED AS DIRECTORIES;
 
 Enables Partition Pruning like functionality based on predicates on
