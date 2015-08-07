@@ -1,0 +1,32 @@
+0. download and untar spark binaries to /home/hive
+http://mirror.tcpdiag.net/apache/spark/spark-1.4.1/spark-1.4.1-bin-hadoop2.6.tgz
+
+1. As root copy hadoop conf folder and chown
+  - copy conf dir
+  - change owner to hive
+
+#+BEGIN_EXAMPLE
+cd /home/hive
+cp -R /etc/hadoop/conf/ .
+chown -R hive:hive conf
+#+END_EXAMPLE
+
+2. as hive
+substitute ${hdp.version} with actual value in mapred-site.xml
+for hdp 2.3 change to: 2.3.0.0-2557
+
+3. to connect to hive metastore
+cp /etc/hive/conf/hive-site.xml to spark/conf
+
+make following changes:
+- no 's' for seconds parameters
+- engine is mr
+- turn off ATSHooks
+- turn of AuthorizationManager settings
+
+
+4. to run
+- run as hive
+export HADOOP_CONF_DIR=~/conf
+cd spark-1.4.1-bin-hadoop2.6
+./bin/spark-shell --master yarn-client
